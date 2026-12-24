@@ -44,11 +44,12 @@ Most backup reports stop at step one. The rest is the part that matters.
 ```mermaid
 flowchart TB
     A["backup job reports green"] --> B["restore into a scratch cluster"]
-    B -- fails --> X["the report was wrong"]
-    B -- succeeds --> C["checks run on the restored data"]
-    C -- fails --> X
-    C -- passes --> D["evidence, not a claim"]
+    B --> C["checks run on the restored data"]
+    C --> D["evidence, not a claim"]
 ```
+
+Any arrow in that chain can stop. When one does, that is the finding: the
+green report was wrong, and nobody would have known from the dashboard.
 
 ## Status, honestly
 
