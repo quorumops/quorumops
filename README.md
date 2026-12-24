@@ -42,12 +42,12 @@ IP fails on purpose, because reaching a service by name is the skill.
 Most backup reports stop at step one. The rest is the part that matters.
 
 ```mermaid
-flowchart LR
-    A["backup job<br/>reports success"] --> B["restore into a<br/>scratch cluster"]
-    B -->|fails| X["the report was wrong<br/>that is the finding"]
-    B -->|succeeds| C["run checks against<br/>the restored data"]
-    C -->|fails| X
-    C -->|passes| D["evidence: what was<br/>restored, when, by whom"]
+flowchart TB
+    A["backup job reports green"] --> B["restore into a scratch cluster"]
+    B -- fails --> X["the report was wrong"]
+    B -- succeeds --> C["checks run on the restored data"]
+    C -- fails --> X
+    C -- passes --> D["evidence, not a claim"]
 ```
 
 ## Status, honestly
