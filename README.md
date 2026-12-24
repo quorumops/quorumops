@@ -8,13 +8,13 @@ broken Kubernetes clusters you fix yourself, graded on the outcome.
 
 ## Lab 01, the service name that points somewhere else
 
-An app calls its backend as \`ledger\`. The name resolves. The connection is
+An app calls its backend as `ledger`. The name resolves. The connection is
 refused. The backend answers fine by address.
 
-\`\`\`console
-$ make up # a kind cluster, deployed and broken
-$ make check # three outcome checks, each one says why it failed
-\`\`\`
+```console
+$ make up      # a kind cluster, deployed and broken
+$ make check   # three outcome checks, each one says why it failed
+```
 
 20 files, one fault, four hints, no walkthrough. Any fix that reaches the
 backend by name passes. Pinning the IP fails on purpose, because the name is
@@ -24,7 +24,7 @@ the skill.
 
 | Date | What | State |
 | --- | --- | --- |
-| 25 Dec 2026 | Lab 01, first commit \`8ac2970\` | public, not yet run on a live cluster |
+| 25 Dec 2026 | Lab 01, first commit `8ac2970` | public, not yet run on a live cluster |
 | 25 Dec 2026 | This profile | live |
 
 ## Next
