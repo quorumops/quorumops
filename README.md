@@ -9,7 +9,7 @@ Current project: [k8s-debug-labs](https://github.com/quorumops/k8s-debug-labs), 
 An app calls its backend as `ledger`; the name resolves, the connection is refused, and the backend answers fine by address.
 
 ```console
-$ make up     # a broken kind cluster
+$ make up     # broken cluster
 $ make check  # 3 outcome checks
 ```
 
