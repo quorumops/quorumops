@@ -9,11 +9,11 @@ Current project: [k8s-debug-labs](https://github.com/quorumops/k8s-debug-labs), 
 An app calls its backend as `ledger`; the name resolves, the connection is refused, and the backend answers fine by address.
 
 ```console
-$ make up     # a kind cluster, deployed and broken
-$ make check  # 3 outcome checks, each says why it failed
+$ make up     # a broken kind cluster
+$ make check  # 3 outcome checks
 ```
 
-20 files, 1 fault, 4 hints, 3 checks. Any fix that reaches the backend by name passes; pinning the IP fails on purpose.
+20 files, 1 fault, 4 hints, 3 checks, each check says why it failed. Any fix that reaches the backend by name passes; pinning the IP fails on purpose.
 
 ## Shipped
 
