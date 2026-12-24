@@ -1,63 +1,38 @@
 # Arvind Singh
 
-Platform engineer. Fourteen years in infrastructure, the last few on Kubernetes
-and data protection.
+Platform engineer, fourteen years in infrastructure. I build tools that make a
+recovery provable instead of a claim.
 
-One question drives most of my work: **will this restore actually work?** A
-backup job can finish green and the restore can still fail, and the green line
-is the part everyone reads. I build tools that make recovery provable, and I
-publish them, so the proof is something you can run rather than a claim you have
-to trust.
+Right now that is **[k8s-debug-labs](https://github.com/quorumops/k8s-debug-labs)**:
+broken Kubernetes clusters you fix yourself, graded on the outcome.
 
-## Public work
+## Lab 01, the service name that points somewhere else
 
-### [k8s-debug-labs](https://github.com/quorumops/k8s-debug-labs) — Kubernetes faults you diagnose yourself
+An app calls its backend as `ledger`. The name resolves. The connection is
+refused. The backend answers fine by address.
 
-Each lab is a broken cluster on your laptop: a short brief, four hints if you
-are stuck, a checker that grades the fix by outcome, a reset, and the root cause
-written out at the end. No walkthrough, no copy-paste fix.
-
-**Lab 01, the service name that points somewhere else.** An app calls its
-backend as `ledger`. The name resolves. The connection is refused. The backend
-is healthy and answers fine by address. The bug is inside the answer, not in DNS
-being down, and the only way to see it is to ask what the name resolved to and
-then look for every Service that owns that name.
-
-The checker passes any fix that gets the app to its backend by name. Pinning an
-IP fails on purpose, because reaching a service by name is the skill.
-
-## How I work
-
-- Read the error before touching the system. The address in the message is
-  usually the bug.
-- State the cause in one sentence before changing anything. If I cannot, I do
-  not understand it yet.
-- Prefer the fix that removes the trap to the fix that hides it.
-- A check that passes without proving the thing is worse than no check.
-- Ship the small thing, then fix what breaks. Nothing gets a second week of
-  preparation.
-
-## What I am building toward
-
-Most backup reports stop at step one. The rest is the part that matters.
-
-```mermaid
-flowchart TB
-    A["backup job reports green"] --> B["restore into a scratch cluster"]
-    B --> C["checks run on the restored data"]
-    C --> D["evidence, not a claim"]
+```console
+$ make up      # a kind cluster, deployed and broken
+$ make check   # three outcome checks, each one says why it failed
 ```
 
-Any arrow in that chain can stop. When one does, that is the finding: the
-green report was wrong, and nobody would have known from the dashboard.
+20 files, one fault, four hints, no walkthrough. Any fix that reaches the
+backend by name passes. Pinning the IP fails on purpose, because the name is
+the skill.
 
-## Status, honestly
+## Shipped
 
-Public since 25 December 2026. One repository, one lab, no users yet, no stars.
-Nothing here is a claim without a link to it. The lab has not been run on a live
-cluster yet either, so the first fix will be whatever breaks when someone runs
-it.
+| Date | What | State |
+| --- | --- | --- |
+| 25 Dec 2026 | Lab 01, first commit `8ac2970` | public, not yet run on a live cluster |
+| 25 Dec 2026 | This profile | live |
+
+## Next
+
+Lab 02. Then the thing underneath all of it: evidence that a backup will
+restore, produced without restoring it first. Same rule as the labs. A green
+report is a claim; the restore is the proof.
 
 Day to day: Kubernetes, Terraform, Go, Azure, CI/CD pipelines.
 
-Weekly log: [SHIPLOG.md](SHIPLOG.md)
+**Start here: [k8s-debug-labs](https://github.com/quorumops/k8s-debug-labs)** · ship log: [SHIPLOG.md](SHIPLOG.md)
