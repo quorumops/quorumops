@@ -19,7 +19,7 @@ check that grades the outcome, so any fix that works passes.
 
 Before anything is graded, CI asks whether the lab is broken at all.
 
-![The lab's CI run, the step before any check runs: the lab must come up broken](ci-premise.png)
+[![The lab's CI run, the step before any check runs: the lab must come up broken](ci-premise.png)](https://github.com/quorumops/k8s-debug-labs/actions/runs/51649500565)
 
 **Lab 01, the service name that points somewhere else.** An app calls its
 backend `ledger`. The name resolves. The connection is refused. The backend is
