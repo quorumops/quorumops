@@ -2,24 +2,24 @@
 
 # Arvind Singh
 
-<sub>Platform engineering · Kubernetes · Terraform · Go · Azure · CI/CD</sub>
+<sub>Platform engineer · Kubernetes · Terraform · Go · Azure</sub>
 
 </div>
 
-Most of my work is release engineering and backup for stateful workloads, where
-the expensive failure is a green report that is wrong. So I build the check
-before the fix: something that fails while the system is broken, and passes only
-when it is actually fixed.
+My work is release engineering and backup for stateful workloads, where the
+expensive failure is a green report that is wrong. So I build the check before
+the fix: something that fails while the system is broken, and passes only when
+it is fixed.
 
 ## k8s-debug-labs
 
-Broken Kubernetes clusters you diagnose yourself. One real fault per lab, four
-hints, no walkthrough, and a check that grades the outcome, so any fix that
-works passes.
+Broken Kubernetes clusters you diagnose yourself. Each lab is a failure that
+looks like something else: one real fault, four hints, no walkthrough, and a
+check that grades the outcome, so any fix that works passes.
 
 Before anything is graded, CI asks whether the lab is broken at all.
 
-![CI, step 5 of 9: the lab must come up broken](ci-premise.png)
+![The lab's CI run, the step before any check runs: the lab must come up broken](ci-premise.png)
 
 **Lab 01, the service name that points somewhere else.** An app calls its
 backend `ledger`. The name resolves. The connection is refused. The backend is
@@ -30,7 +30,7 @@ healthy and answers fine by address.
 - **The hints**: four, each one names the layer, not the answer
 - **The check**: three outcome checks, each says why it failed, and a pinned
   address fails on purpose
-- **The size**: 20 files, 2 GB of RAM, no cloud account
+- **Run it**: `make up`, then `make check`. kind, 2 GB of RAM, no cloud account
 
 ### Nothing ships unproven
 
@@ -47,8 +47,6 @@ restore rather than by a report.
 ---
 
 <div align="center">
-
-Kubernetes · Terraform · Go · Azure · GitHub Actions
 
 **[k8s-debug-labs](https://github.com/quorumops/k8s-debug-labs)**
 
