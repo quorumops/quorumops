@@ -20,16 +20,17 @@ does not go in the log.
 **Verified**
 
 - The repository is public and its README renders.
-- The lab's checks pass against the mock fixtures: the resolver answer, the
-  checker logic and the reset.
+- Lab 01 ran end to end on a live cluster in CI: run 1, 24 December 2026, commit
+  `8ac2970`, 1m 41s. kind came up, the lab deployed, the premise was checked, the
+  check failed, the documented fix was applied, and the check passed.
+  https://github.com/quorumops/k8s-debug-labs/actions/runs/51649500565
 
 **Not done**
 
-- The lab has not been run end to end on a live cluster. The Actions job has not
-  run green.
 - No licence file. That decision is not made yet.
 - No users, no stars, no feedback from anyone who has tried it.
 
 **Next**
 
-- Run Lab 01 on a real kind cluster, fix what breaks, then build Lab 02.
+- Lab 02, a pod that resolves nothing after a node upgrade. Then the backup
+  question: whether a restore works, answered by a restore.
