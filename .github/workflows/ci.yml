@@ -1,0 +1,54 @@
+name: ci
+
+# A profile page is the one thing a visitor sees, and a dead link is the one
+# thing they notice. The link check runs on every push and again every week,
+# because a link that resolved when it was written rots on its own.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "41 4 * * 1"
+
+permissions:
+  contents: read
+  security-events: write
+  actions: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  gates:
+    name: gates
+    uses: quorumops/.github/.github/workflows/gates.yml@main
+    # No codeql-languages on purpose: this repository is markdown and an image.
+
+  links:
+    name: links
+    uses: quorumops/.github/.github/workflows/readme-links.yml@main
+    with:
+      paths: README.md
+
+  ci-ok:
+    name: ci-ok
+    if: always()
+    needs: [gates, links]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Every job passed or was skipped on purpose
+        env:
+          RESULTS: ${{ toJSON(needs) }}
+        run: |
+          set -euo pipefail
+          echo "$RESULTS" | jq -r 'to_entries[] | "\(.key): \(.value.result)"'
+          failed="$(echo "$RESULTS" | jq -r 'to_entries[] | select(.value.result != "success" and .value.result != "skipped") | .key')"
+          if [ -n "$failed" ]; then
+            echo "::error::not green: $(echo "$failed" | tr '\n' ' ')"
+            exit 1
+          fi
+          echo "all green"
