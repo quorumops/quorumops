@@ -1,29 +1,55 @@
+<div align="center">
+
 # Arvind Singh
 
-Platform engineer working on Kubernetes, Terraform, Go, Azure, CI/CD, and backup and recovery for stateful workloads.
+<sub>Platform engineering · Kubernetes · Terraform · Go · Azure · CI/CD</sub>
 
-Current project: [k8s-debug-labs](https://github.com/quorumops/k8s-debug-labs), broken Kubernetes clusters you fix yourself, graded by outcome checks.
+</div>
 
-## Lab 01, the service name that points somewhere else
+Most of my work is release engineering and backup for stateful workloads, where
+the expensive failure is a green report that is wrong. So I build the check
+before the fix: something that fails while the system is broken, and passes only
+when it is actually fixed.
 
-An app calls its backend as `ledger`; the name resolves, the connection is refused, and the backend answers fine by address.
+## k8s-debug-labs
 
-```console
-$ make up     # broken cluster
-$ make check  # 3 outcome checks
-```
+Broken Kubernetes clusters you diagnose yourself. One real fault per lab, four
+hints, no walkthrough, and a check that grades the outcome, so any fix that
+works passes.
 
-20 files, 1 fault, 4 hints, 3 checks, each check says why it failed. Any fix that reaches the backend by name passes; pinning the IP fails on purpose.
+Before anything is graded, CI asks whether the lab is broken at all.
 
-## Shipped
+![CI, step 5 of 9: the lab must come up broken](ci-premise.png)
 
-| Date | What | State |
-| --- | --- | --- |
-| 25 Dec 2026 | Lab 01, first commit `8ac2970` | public, not yet run on a live cluster |
-| 25 Dec 2026 | This profile | live |
+**Lab 01, the service name that points somewhere else.** An app calls its
+backend `ledger`. The name resolves. The connection is refused. The backend is
+healthy and answers fine by address.
 
-## Next
+- **The fault**: one line of cluster configuration that sends a name somewhere
+  it does not belong
+- **The hints**: four, each one names the layer, not the answer
+- **The check**: three outcome checks, each says why it failed, and a pinned
+  address fails on purpose
+- **The size**: 20 files, 2 GB of RAM, no cloud account
 
-Lab 02, a pod that resolves nothing after a node upgrade. Then the question under both labs: whether a backup will restore, answered by evidence instead of a green report. Same rule as the labs, the restore is the proof.
+### Nothing ships unproven
 
-Kubernetes, Terraform, Go, Azure, CI/CD, backup and recovery. Start here: [k8s-debug-labs](https://github.com/quorumops/k8s-debug-labs)
+Every push runs the whole lab on a real cluster: kind comes up, the lab deploys,
+the premise is checked, the check must fail, the documented fix is applied, and
+the check must pass. A lab that stops being broken fails its own build.
+
+### Next
+
+Lab 02, a pod that resolves nothing at all after a node upgrade. Then the
+question underneath both of them: whether a backup will restore, answered by a
+restore rather than by a report.
+
+---
+
+<div align="center">
+
+Kubernetes · Terraform · Go · Azure · GitHub Actions
+
+**[k8s-debug-labs](https://github.com/quorumops/k8s-debug-labs)**
+
+</div>
